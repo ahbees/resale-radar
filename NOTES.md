@@ -36,3 +36,47 @@ You can use things such as the zip, the logo (because brands like Levis change t
 - **Not bad:** niche or premium brands like Jaded London. Their pieces cost more and are made for a specific audience, so they sell slower but are worth it to the right buyer.
 - **Bad:** when it's caused by too much supply, overpricing, or trend items losing value while they sit. That inventory is depreciating.
 - **How to tell:** check price realization. High realization means a healthy niche market. Falling prices mean oversupply or overpricing.
+
+## Project overview
+Trying to solve the problem of knowing which brands and eras actually hold their value, which ones sell fast, and which ones are oversupplied
+Track vintage and niche brand listings over time and turn them into numbers
+I'm trying to answer questions such as the following: Do 90s pieces hold better value than Y2K?
+To get even more specific...
+*Sell-through rate*: is the brand moving?
+*Days to sell*: how fast?
+*Price realization*: are sellers getting their asking price, or cutting it?
+*Comps*: what do similar items actually sell for?
+*Supply v demand*: how crowded is the market?
+
+## Met API Fields
+*Useful fields for the project:*
+
+- **objectName**: The type of object (ex: "Dress"). Tells us what kind of clothing it is, even though values are often generic.
+- **title**: The name given to the piece. Also often generic ("Dress"), so it's more useful combined with other fields.
+- **artistPrefix**: A qualifier on the designer, like "Designed by," "Attributed to," or "House of." "Attributed to" means the museum isn't certain, which connects to authenticity, a big factor in resale price.
+- **artistDisplayName**: The designer or brand. Important because brands have different lines at different price points (ex: Comme des Garcons main line vs. Tricot vs. CDG Play).
+- **objectDate**: Free text describing when the piece was made ("ca. 1925," "spring/summer 1997"). Messy, but it contains season info (SS/FW) worth extracting later, since runway seasons can affect value.
+- **objectBeginDate / objectEndDate**: The museum's estimated date range as clean numbers (ex: "ca. 1925" -> 1920–1930). The most reliable fields for sorting by year and grouping by decade, which makes them key for the era layer.
+- **medium**: Materials used. Material affects price (real leather vs. faux, silk vs. polyester).
+- **culture**: Where the piece comes from (e.g., "American," "French," "Japanese"). Usually filled in for clothing, unlike city/country. Origin can affect desirability (Japanese designers, Custo Barcelona).
+- **primaryImageSmall**: Link to the garment's image. Needed for the visual side of the tool.
+- **objectURL**: Link to the object's page on The Met's website, so users can click through.
+
+*Fields I considered but are less useful:*
+- **measurements**: The museum's physical measurements, often empty for garments. Size matters in resale, but that data will come from eBay listings instead.
+- **geographyType / city / country**: Often blank for clothing, so `culture` is more reliable.
+
+*Big picture:* The Met gives us history (era, designer, material), not prices. Prices and sell-through will come from eBay. The project connects the two:
+- designer <> brand
+- medium <> material
+- date <> "vintage 90s" in a listing title
+
+*A hypothesis to test later:* Do certain sizes hold more value in vintage? (Vintage often runs small, so larger sizes may be rarer? Or are smaller sizes still more sought after in general?)
+
+## Concept Check
+1. Why does the search endpoint return only IDs instead of full garment details?
+The size of the data it gives back would be way too large. We only need specific pieces and details, not the full full scope
+"This is the 'search, then fetch' pattern: get a lightweight list of IDs first, then request full details only for the items you need. It keeps responses fast and avoids wasting bandwidth."
+2. What does a 429 status code mean, and what might cause it?
+Too many requests. Sending too many calls per second or min
+"APIs use rate limits to protect their servers. To avoid a 429, add a pause between requests with time.sleep() when looping."
