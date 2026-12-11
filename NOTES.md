@@ -58,7 +58,7 @@ To get even more specific...
 - **objectDate**: Free text describing when the piece was made ("ca. 1925," "spring/summer 1997"). Messy, but it contains season info (SS/FW) worth extracting later, since runway seasons can affect value.
 - **objectBeginDate / objectEndDate**: The museum's estimated date range as clean numbers (ex: "ca. 1925" -> 1920–1930). The most reliable fields for sorting by year and grouping by decade, which makes them key for the era layer.
 - **medium**: Materials used. Material affects price (real leather vs. faux, silk vs. polyester).
-- **culture**: Where the piece comes from (e.g., "American," "French," "Japanese"). Usually filled in for clothing, unlike city/country. Origin can affect desirability (Japanese designers, Custo Barcelona).
+- **culture**: Where the piece comes from (ex: "American," "French," "Japanese"). Usually filled in for clothing, unlike city/country. Origin can affect desirability (Japanese designers, Custo Barcelona).
 - **primaryImageSmall**: Link to the garment's image. Needed for the visual side of the tool.
 - **objectURL**: Link to the object's page on The Met's website, so users can click through.
 
