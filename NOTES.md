@@ -80,3 +80,20 @@ The size of the data it gives back would be way too large. We only need specific
 2. What does a 429 status code mean, and what might cause it?
 Too many requests. Sending too many calls per second or min
 "APIs use rate limits to protect their servers. To avoid a 429, add a pause between requests with time.sleep() when looping."
+
+## Notes for my decade column
+Decade column: the decade of the arliest year the museum thinks that piece of garment could be from
+Imporant: decade from begin_date can be misleading for "ca." and range dates (ex: "ca. 1882" -> begin 1877 -> 1870s)
+    Prob fix: fetch objectEndDate and use the midpoint
+
+## Questions about decade & decade_from_begin columns
+1. What do most of these date values have in common?
+Most of these date are whole years, ex: 1890, 1840, 1760, etc
+They also mostly all (with the expection of the range one) have ca., meaning circa
+2. Is there one that's different from the rest?
+Yes, id 159216 has a year range: 1840-60
+The rest are all just singular years
+3. Did the midpoint fix put them in a better decade?
+Yes. For all 7 "ca." garments, the new decade matches the year the museum wrote. The old method pushed every one of them into the decade before, because begin_date is the earliest possible year.
+4. row 11, "1840–60." The museum is saying it could be from anywhere in a 20-year span. Your fix puts it in the 1850s. Is that "right"? Is there even a right answer? What might a reseller or curator do with an item like this?
+I think it can vary from piece to piece, if a garment has techniques or styles emphasizing was was popular from other pieces during that decade, then the estimated decade could be correct. It just depends on visual representation.
