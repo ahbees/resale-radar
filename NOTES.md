@@ -97,3 +97,35 @@ The rest are all just singular years
 Yes. For all 7 "ca." garments, the new decade matches the year the museum wrote. The old method pushed every one of them into the decade before, because begin_date is the earliest possible year.
 4. row 11, "1840–60." The museum is saying it could be from anywhere in a 20-year span. Your fix puts it in the 1850s. Is that "right"? Is there even a right answer? What might a reseller or curator do with an item like this?
 I think it can vary from piece to piece, if a garment has techniques or styles emphasizing was was popular from other pieces during that decade, then the estimated decade could be correct. It just depends on visual representation.
+
+## NOTE AFTER SAVING DATA
+TO FIX: Right before my save data, I filtered garments with no designer listed, but after aaving to CSV and reloading, it turns empty strings ('') into NaN. My original filter by '' will no longer work so I need to handle missing values consistently
+
+## Met data findings
+Q1, decades:
+Which decades show up most?
+1880s
+Which decades are missing?
+1770-1800s, 1860, 1900, 1910, 1970
+Can you trust these results with only 50 garments, which were just the first 50 the search returned? Why or why not?
+I can't trust these results with only 50 garments. It's too small of a sample size. It's the first 50 results in whatever order the API returns. A larger or random sample would be needed to draw conclusions about the whole collection. Decades that might be missing could appear with a bigger sample size.
+Q2, fabrics:
+What fibers and decorations define the 1920s vs. the 1990s?
+1920s used a lot of silk, metal, and wool
+1990s used polysester, cotton, synthetics, etc
+What explains the shift?
+The decades surrounding the 1920s focused on craftsmiths who focused on using natural materials/what they had from the environment around them to create clothing. In the 1990s production, factories, and demand changed the materials used to continue pushing large amount of garments into the market. Polyester and synthetic materials were also used for more innovated designs since the materials were new and exciting.
+Q3, designers:
+How many garments have no designer? (22 of 50)
+22
+Which designers show up most?
+Claire McCardell - 3
+Azzedine Alaia - 2
+House of Chanel - 2
+
+Surprise finding:
+Look at garments with no designer: what era and culture are they?
+Most of them were from the 1880s
+And most of them were American
+Look at which garments have images: what pattern do you see, and why might it happen?
+Only 2 of 28 designer garments have images, compared with 20 of 22 no-designer garments. Images stop around 1900: every garment with an image is from before then. The likely reason is copyright: modern designers' works are still protected, while older pieces are free to share. The one exception is 81512, an 1880s dress with no image. It's also the least documented piece (no designer, 'probably American,' 'ca. 1882'), so it likely just hasn't been photographed or digitized yet.
