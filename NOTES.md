@@ -129,3 +129,14 @@ Most of them were from the 1880s
 And most of them were American
 Look at which garments have images: what pattern do you see, and why might it happen?
 Only 2 of 28 designer garments have images, compared with 20 of 22 no-designer garments. Images stop around 1900: every garment with an image is from before then. The likely reason is copyright: modern designers' works are still protected, while older pieces are free to share. The one exception is 81512, an 1880s dress with no image. It's also the least documented piece (no designer, 'probably American,' 'ca. 1882'), so it likely just hasn't been photographed or digitized yet.
+
+## eBay API
+1. Unable to get sold prices directly from eBay, what's the workaround?
+Take regular snapshots of active listing and treat a dispearrance as a probable sale. I say probable because there can be several different reasons why a item gets deleted. 
+- The listing can expire
+    - from an aunction listing with no bids
+    - or a fixed price listing runs out
+- The seller relists it
+    -  The item then comes back looking like a new item with a new ID
+- Item gets sold elsewhere
+    - Resellers usually crosslist items on other apps such as Vinted or Depop or Mercari, so if it sells on any other site, the ebay listing will get taken down. 
