@@ -140,3 +140,5 @@ Take regular snapshots of active listing and treat a dispearrance as a probable 
     -  The item then comes back looking like a new item with a new ID
 - Item gets sold elsewhere
     - Resellers usually crosslist items on other apps such as Vinted or Depop or Mercari, so if it sells on any other site, the ebay listing will get taken down. 
+
+Production keyset required a Marketplace Account Deletion exemption. Commitment: store only listing details (title, price, condition, dates, item ID), never eBay user data (usernames, user IDs, names, emails, addresses).
