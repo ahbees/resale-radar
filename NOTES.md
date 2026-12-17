@@ -153,27 +153,30 @@ Production keyset required a Marketplace Account Deletion exemption. Commitment:
 ### 2. Price
 - Get the number with two steps: `first_listing["price"]["value"]`
 - Problem: the value is a **string** ('252.00'), not a number, so it can't be averaged or compared.
-- Fix: convert with `float(...)` → 252.0
+- Fix: convert with `float(...)` -> 252.0
 - Currency is a separate field (`price["currency"]`), so always check it before comparing prices.
 
 ### 3. Fields mapped to Step 1 vocabulary
-- `price` → asking price for **comps** and the denominator in **price realization**
-- `currentBidPrice` → the market's live bid on auctions, an estimate of what buyers will pay
-- `bidCount` → a **demand** signal (more bids = more buyer interest)
-- `itemCreationDate` → the start of **days to sell**
-- `itemEndDate` → NOT the sale date. It's the **scheduled** end of the listing's run (here exactly 7 days after creation). A listing can disappear before it if it sells early.
-- `total` (top level of the search response) → **supply**: how many active listings exist for the brand
-- `condition` → affects price, so comps should compare items in similar condition
+- `price` -> asking price for **comps** and the denominator in **price realization**
+- `currentBidPrice` -> the market's live bid on auctions, an estimate of what buyers will pay
+- `bidCount` -> a **demand** signal (more bids = more buyer interest)
+- `itemCreationDate` -> the start of **days to sell**
+- `itemEndDate` -> NOT the sale date. It's the **scheduled** end of the listing's run (here exactly 7 days after creation). A listing can disappear before it if it sells early.
+- `total` (top level of the search response) -> **supply**: how many active listings exist for the brand
+- `condition` -> affects price, so comps should compare items in similar condition
 
 ### 4. Do not store
 - `seller` (username, feedback): eBay user data. Storing it would break the Marketplace Account Deletion exemption commitment.
 - `itemLocation`: partial ZIP tied to the seller. Leave it out to be safe.
 
 ### 5. Which price for comps?
-Ideally the final sold price, but eBay doesn't provide it. So the project uses an
-**estimated sold price** from the last snapshot before a listing disappears:
+Ideally the final sold price, but eBay doesn't provide it. So the project uses an **estimated sold price** from the last snapshot before a listing disappears:
 - **Auctions:** the last `currentBidPrice` seen, if bidCount > 0. With no bids, it likely didn't sell.
-- **Buy It Now:** the last `price` seen. But if "BEST_OFFER" appears in buyingOptions, the real sale
-  price may have been lower, so mark those as less certain.
-- Limitation: these are estimates, not true sold prices. Listings can also disappear without selling
-  (ended, relisted, sold on another site).
+- **Buy It Now:** the last `price` seen. But if "BEST_OFFER" appears in buyingOptions, the real sale price may have been lower, so mark those as less certain.
+- Limitation: these are estimates, not true sold prices. Listings can also disappear without selling (ended, relisted, sold on another site).
+
+## parse_listing notes
+- `is_auction` is True when buyingOptions includes "AUCTION". A listing can be both an auction AND Buy It Now
+- `scheduled_end` is only filled in for listings with a fixed duration. Good 'Til Cancelled (Buy It Now) listings usually have no end date, so it's None
+- `scheduled_end` is NOT the sale date. Listings can disappear before if they sell early
+
