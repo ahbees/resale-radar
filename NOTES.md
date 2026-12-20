@@ -180,8 +180,63 @@ Ideally the final sold price, but eBay doesn't provide it. So the project uses a
 - `scheduled_end` is only filled in for listings with a fixed duration. Good 'Til Cancelled (Buy It Now) listings usually have no end date, so it's None
 - `scheduled_end` is NOT the sale date. Listings can disappear before if they sell early
 
-## Looking over the snapshot of brands I listed
-Brand with the lowest # listings = Custo Barcelona
-Brand w/ the most = Jean Paul Gaultier
+## eBay snapshot: brand comparison (2026-12-20)
 
-- Brand titles very often have either size, era, style, design, type, material
+### Active listings per brand (supply)
+- Most: Jean Paul Gaultier
+- Fewest: Custo Barcelona (3,192 listings)
+- Other totals: Cop Copine 4,479 | CDG Tricot 5,480 | Yohji Yamamoto 25,184
+- Caveat: totals count eBay's loose search matches, so they may include some wrong-brand listings.
+
+### What listing titles contain
+- Titles often include size, era, style, design, garment type and material.
+- CDG Tricot titles often include an AD year code (ex. AD1994), a season code
+  (ex. 09AW, 2013SS) or a product code (ex. TN-B006). Useful for the era layer later.
+
+### Brand match check (330 of 400 matched, 70 didn't)
+- **CDG Tricot (50 misses):** all false negatives. I searched "CDG Tricot," but sellers write the full name, "Tricot Comme des Garçons."
+- **Levi's Engineered (14 -> 3 misses):** most titles used a curly apostrophe (’), which normalize didn't remove. Fixing it resolved 11. 
+Remaining:
+  - 2 false negatives: word order ("Engineered Levi's") or a word in between ("Levi's 2000s Engineered")
+  - 1 true non-match: a Levi's 514 "Engineered for Movement" (not the Engineered line)
+- **Cop Copine (2 misses):**
+  - "Copain Copine": true non-match (a different brand)
+  - "Cop.Copine": false negative. normalize turns it into "copcopine" (no space).
+    Need to handle punctuation with no space after it.
+- **Marithe Francois Girbaud (2 misses):** both false negatives. The words were in a different order ("Marithe Girbaud Francois").
+- **Custo Barcelona (2 misses):**
+  - "Custom Vintage": true non-match. A substring trap: "custo" appears inside "custom."
+  - "Custo Chic": uncertain. Likely not a Custo Barcelona piece
+
+### Takeaway
+Most misses were false negatives (the right brand, written differently), caused by:
+1. alternate names (Tricot Comme des Garçons)
+2. word order (Girbaud, Levi's)
+3. punctuation and spacing (curly apostrophe, Cop.Copine)
+
+
+### Brand match check v2 (after adding exclusions)
+**What I changed for v2**
+- normalize: remove accents (é -> e, ç -> c), turn periods, hyphens, + and parentheses into spaces, remove both kinds of apostrophe
+- BRAND_ALIASES: each brand can be written several ways (ex. "tricot comme des garcons")
+- Whole-word matching: all of an alias's words must be in the title, in any order. Fixes word order and avoids substring traps (ex. "custo" inside "custom")
+- BRAND_EXCLUDE: phrases that rule a listing out even if an alias matches
+  - Custo Barcelona: "hayes". Hayes is marketed as a Custo "sister brand" with no official connection (keyword stuffing). Hayes sells for much less than genuine Custo, so including it would pull Custo's prices down.
+  - Levi's Engineered: "engineered for movement". A regular Levi's 514 fit description, not the Engineered line.
+- Left "custo" out of the Custo Barcelona aliases: preferring fewer, cleaner matches over catching every listing.
+
+**v2 result: 394 of 400 matched, 6 didn't (all intentional)**
+- Copain Copine: different brand
+- Custo Chic: uncertain, left out by choice
+- Hayes (Custo Barcelona): keyword stuffing, excluded
+- Custom Vintage: substring trap
+- Comme des Garçons main line: not the Tricot line
+- Levi's 514 "Engineered for Movement": not the Engineered line, excluded
+
+**Lessons**
+- Most misses were false negatives (the right brand, written differently), caused by alternate names, word order, and punctuation/spacing/accents.
+- Loosening a rule catches more real listings but can let in wrong ones. Measure both.
+- Some questions can't be answered from the data alone (ex. Hayes vs Custo). Outside research was needed.
+
+**Future**
+- Add Comme des Garçons main line as its own brand. Watch the overlap: "comme des garcons" also appears in every Tricot title, so the main line needs a rule like "contains comme des garcons but NOT tricot."
