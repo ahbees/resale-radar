@@ -180,3 +180,8 @@ Ideally the final sold price, but eBay doesn't provide it. So the project uses a
 - `scheduled_end` is only filled in for listings with a fixed duration. Good 'Til Cancelled (Buy It Now) listings usually have no end date, so it's None
 - `scheduled_end` is NOT the sale date. Listings can disappear before if they sell early
 
+## Looking over the snapshot of brands I listed
+Brand with the lowest # listings = Custo Barcelona
+Brand w/ the most = Jean Paul Gaultier
+
+- Brand titles very often have either size, era, style, design, type, material
