@@ -240,3 +240,61 @@ Most misses were false negatives (the right brand, written differently), caused 
 
 **Future**
 - Add Comme des Garçons main line as its own brand. Watch the overlap: "comme des garcons" also appears in every Tricot title, so the main line needs a rule like "contains comme des garcons but NOT tricot."
+
+## Brand price comparison
+All prices are asking prices on active listings (not sold prices), in USD.
+Based on trusted listings only (392 that passed the brand match check).
+
+### Category fix
+- First JPG median was $65 -> the search was returning mostly fragrance
+  (ex. Le Male, Le Beau). Brand matching couldn't catch it, since the listings
+  really were JPG.
+- Fix: limited searches to eBay category 11450 (Clothing, Shoes & Accessories).
+  JPG median went from $65 -> $295.
+- Lesson: filtering at the source is cleaner than cleaning up afterward.
+- Category 11450 still includes bags, shoes and sunglasses.
+- JPG has sub-lines (Junior Gaultier, JPG Jeans, Soleil, Maille, FUZZI) that may
+  price differently, similar to CDG main line vs Tricot.
+
+### Median asking price per brand
+Yohji Yamamoto $349.95 -> JPG $295 -> CDG Tricot $172.50 -> Levi's Engineered $112
+-> Cop Copine $90 -> Girbaud $89.99 -> Custo Barcelona $88.50 -> Desigual $39
+
+### What the summary table shows
+- Used median instead of mean for "typical price," since resale prices have outliers.
+- Custo Barcelona had 46 listings instead of 50: 4 didn't match an alias or hit an
+  exclusion (ex. Hayes).
+- Yohji has the biggest mean - median gap ($827) and a $4,800 max. One $4,800
+  listing alone would only raise the mean by about $90, so Yohji has a whole
+  high-end tier of expensive pieces, not just one outlier.
+- Levi's Engineered ($2.40 gap, $50-$195 range) and CDG Tricot ($8.45 gap,
+  $90-$388 range) are priced very consistently.
+- Desigual's $9 minimum fits the brand: likely a basic piece or accessory.
+
+### Big-picture finding
+Brands split into two pricing styles:
+- Consistent: Levi's Engineered, CDG Tricot (mean ≈ median, tight ranges)
+- Tiered: Yohji Yamamoto, JPG (a high-end tier pulls the mean far above the median)
+
+### Caveats
+- Asking prices, not sale prices. A $4,800 listing doesn't mean anyone will pay it.
+- Only 50 listings per brand per snapshot, from one day.
+
+### Buying formats (auction and Best Offer share)
+- eBay's Browse API only returns Buy It Now listings by default, and drops auctions
+  once they get a bid. First run showed 0% auctions for every brand because of this.
+  Fix: added filter buyingOptions:{FIXED_PRICE|AUCTION} to search_listings.
+- Lesson: check whether a pattern comes from how the data was collected.
+
+**Auctions are rare (6% at most).** JPG 6.1%, Custo 4.3%, Girbaud 4.0%, Yohji 2.0%,
+others 0%. These are only 1-3 listings per brand, so too few to draw conclusions.
+Possible reasons for auctions: strong demand could push bids above typical prices,
+or sellers of rare pieces may use auctions to let the market set the price
+(price discovery). eBay's Best Match sort may also favor Buy It Now in the top 50.
+
+**Best Offer is common for most brands (67-88%), except CDG Tricot (34%).**
+Likely reasons: Tricot is niche, sold by specialized resellers to buyers looking
+for Tricot specifically, so sellers don't need to negotiate. Tricot also has very
+consistent pricing, so sellers are confident in their set prices.
+Hypothesis to test: many Tricot listings may come from large professional resellers
+(uniform title format, product codes, long number codes).
