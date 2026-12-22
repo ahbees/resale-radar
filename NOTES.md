@@ -281,20 +281,13 @@ Brands split into two pricing styles:
 - Only 50 listings per brand per snapshot, from one day.
 
 ### Buying formats (auction and Best Offer share)
-- eBay's Browse API only returns Buy It Now listings by default, and drops auctions
-  once they get a bid. First run showed 0% auctions for every brand because of this.
-  Fix: added filter buyingOptions:{FIXED_PRICE|AUCTION} to search_listings.
+- eBay's Browse API only returns Buy It Now listings by default, and drops auctions once they get a bid. First run showed 0% auctions for every brand because of this.
+Fix: added filter buyingOptions:{FIXED_PRICE|AUCTION} to search_listings.
 - Lesson: check whether a pattern comes from how the data was collected.
 
-**Auctions are rare (6% at most).** JPG 6.1%, Custo 4.3%, Girbaud 4.0%, Yohji 2.0%,
-others 0%. These are only 1-3 listings per brand, so too few to draw conclusions.
-Possible reasons for auctions: strong demand could push bids above typical prices,
-or sellers of rare pieces may use auctions to let the market set the price
-(price discovery). eBay's Best Match sort may also favor Buy It Now in the top 50.
+**Auctions are rare (6% at most).** JPG 6.1%, Custo 4.3%, Girbaud 4.0%, Yohji 2.0%, others 0%. These are only 1-3 listings per brand, so too few to draw conclusions.
+Possible reasons for auctions: strong demand could push bids above typical prices, or sellers of rare pieces may use auctions to let the market set the price (price discovery). eBay's Best Match sort may also favor Buy It Now in the top 50.
 
 **Best Offer is common for most brands (67-88%), except CDG Tricot (34%).**
-Likely reasons: Tricot is niche, sold by specialized resellers to buyers looking
-for Tricot specifically, so sellers don't need to negotiate. Tricot also has very
-consistent pricing, so sellers are confident in their set prices.
-Hypothesis to test: many Tricot listings may come from large professional resellers
-(uniform title format, product codes, long number codes).
+Likely reasons: Tricot is niche, sold by specialized resellers to buyers looking for Tricot specifically, so sellers don't need to negotiate. Tricot also has very consistent pricing, so sellers are confident in their set prices.
+Hypothesis to test: many Tricot listings may come from large professional resellers (uniform title format, product codes, long number codes).
